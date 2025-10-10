@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GitHub README Guide - To-Do App with React Hooks</title>
+<style>
+body {
+    font-family: 'Arial', sans-serif;
+    background: #f3f4f6;
+    color: #1f2937;
+    padding: 30px;
+}
+.container {
+
+
+    max-width: 700px;
+    margin: 0 auto;
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+h2 {
+    text-align: center;
+    color: #1e3a8a;
+    margin-bottom: 20px;
+}
+.question {
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+.options button {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin: 6px 0;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background-color: #e5e7eb;
+    color: #1f2937;
+
+
+    transition: background 0.2s;
+}
+.options button:hover {
+    background-color: #3b82f6;
+    color: white;
+}
+.result {
+    margin-top: 20px;
+    font-weight: 600;
+    text-align: center;
+    color: #16a34a;
+}
+.wrong {
+    color: #dc2626;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h2>GitHub README & Content Guide — To-Do App</h2>
+<div class="question">❓ Which section is NOT usually part of a To-Do App README?</div>
+<div class="options">
+<button onclick="checkAnswer(this, false)">Installation</button>
+<button onclick="checkAnswer(this, false)">Features</button>
+<button onclick="checkAnswer(this, true)">Weather Forecast</button>
+<button onclick="checkAnswer(this, false)">Contributing</button>
+
+</div>
+
+<div class="question">❓ What is important to include in a README for a To-Do App?</div>
+<div class="options">
+<button onclick="checkAnswer(this, false)">Random jokes</button>
+<button onclick="checkAnswer(this, true)">Setup instructions & screenshots</button>
+<button onclick="checkAnswer(this, false)">Secret codes</button>
+<button onclick="checkAnswer(this, false)">Video games list</button>
+</div>
+
+<div class="question">❓ Best practice for To-Do App README content?</div>
+<div class="options">
+<button onclick="checkAnswer(this, true)">Clear headings and bullet points</button>
+<button onclick="checkAnswer(this, false)">Long paragraphs with no structure</button>
+<button onclick="checkAnswer(this, false)">Random emojis only</button>
+<button onclick="checkAnswer(this, false)">Only GIFs, no text</button>
+</div>
+
+<div id="result" class="result"></div>
+</div>
+
+<script>
+let score = 0;
+
+let answered = 0;
+function checkAnswer(button, correct) {
+    answered++;
+    if(correct){
+        button.style.backgroundColor = '#16a34a';
+        button.style.color = 'white';
+        score++;
+    } else {
+        button.style.backgroundColor = '#dc2626';
+        button.style.color = 'white';
+    }
+    let siblings = button.parentNode.querySelectorAll('button');
+    siblings.forEach(b => b.disabled = true);
+    if(answered === 3){
+        document.getElementById('result').textContent = `Your Score: ${score}/3`;
+    }
+}
+</script>
+</body>
+</html>
